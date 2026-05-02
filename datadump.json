@@ -1,0 +1,44 @@
+[
+{
+    "model": "auth.user",
+    "fields": {
+        "password": "pbkdf2_sha256$600000$fsLoFKjfbwDLp6vpp6PiOj$yvmyo0Envaji915bQHO5oi/OGiyOZ3b/8AUK/eIYs64=",
+        "last_login": "2026-04-09T17:26:26.078Z",
+        "is_superuser": true,
+        "username": "lamsinc",
+        "first_name": "",
+        "last_name": "",
+        "email": "",
+        "is_staff": true,
+        "is_active": true,
+        "date_joined": "2026-04-01T23:43:25.244Z",
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "auth.user",
+    "fields": {
+        "password": "pbkdf2_sha256$600000$XgtQeIMs5NHDNzO1RWwhlF$Q5Jmyjw/qL8VeLgVS2y+rkoPebZy4f1aDwPjZymfkpM=",
+        "last_login": "2026-04-09T17:27:11.946Z",
+        "is_superuser": true,
+        "username": "chairi",
+        "first_name": "",
+        "last_name": "",
+        "email": "mantek@flybali.id",
+        "is_staff": true,
+        "is_active": true,
+        "date_joined": "2026-04-09T16:52:27.060Z",
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "sessions.session",
+    "pk": "ztf46olzo5ui8lrx1amq2oumjbwlspqz",
+    "fields": {
+        "session_data": ".eJxVjDsOwjAQBe_iGllh_dmEkj5niOzdNQ4gW4qTCnF3iJQC2jcz76WmsK152pos08zqokCdfrcY6CFlB3wP5VY11bIuc9S7og_a9FhZntfD_TvIoeVvbXomZ21KNJwdJ-wtOImdxYDOGQNRIDIlkiTgUYx4L2AJGQdh7kC9P_XQOKY:1wAt9r:zzzB5Hhsn-bkUj6U9-rZnraJPYBN2ahUaixZBa6BpYQ",
+        "expire_date": "2026-04-23T17:27:11.947Z"
+    }
+}
+]

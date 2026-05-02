@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Tool - FlyBali MRO{% endblock %}
+{% block header %}Add Special Tool{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden">
+    <div class="px-6 py-4 border-b border-gray-100 bg-gray-50">
+        <h3 class="text-lg font-medium text-gray-800">Tool Information</h3>
+        <p class="text-sm text-gray-500">Add a new special tool to the inventory database.</p>
+    </div>
+    <div class="p-6">
+        <form method="post" enctype="multipart/form-data" class="space-y-6">
+            {% csrf_token %}
+            
+            <div class="space-y-4">
+                {% for field in form %}
+                <div>
+                    <label for="{{ field.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+                        {{ field.label }}
+                    </label>
+                    <div class="mt-1">
+                        <!-- Adding tailwind classes dynamically for the input widget isn't ideal in standard Django without crispy forms, so we do a tiny workaround. Django ModelForm default inputs will lack styling, but we wrap them so they don't break layout -->
+                        <style>
+                            input, select, textarea {
+                                width: 100%;
+                                padding: 0.5rem 0.75rem;
+                                border-radius: 0.5rem;
+                                border: 1px solid #d1d5db;
+                                font-size: 0.875rem;
+                                color: #374151;
+                            }
+                            input:focus, select:focus, textarea:focus {
+                                outline: none;
+                                border-color: #3b82f6;
+                                box-shadow: 0 0 0 1px #3b82f6;
+                            }
+                        </style>
+                        {{ field }}
+                    </div>
+                    {% if field.errors %}
+                    <p class="text-xs text-red-600 mt-1">{{ field.errors.0 }}</p>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="pt-4 flex items-center justify-end space-x-3 border-t border-gray-100 mt-6">
+                <a href="{% url 'tool_list' %}" class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50">Cancel</a>
+                <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-blue-600 border border-transparent rounded-lg hover:bg-blue-700 shadow-sm">
+                    Save Tool
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

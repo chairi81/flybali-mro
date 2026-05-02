@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Import XLS - FlyBali MRO{% endblock %}
+{% block header %}Bulk Import Tools{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden">
+    <div class="px-6 py-4 border-b border-gray-100 bg-gray-50 flex items-center">
+        <div class="h-10 w-10 rounded-full bg-green-100 flex items-center justify-center mr-4">
+            <i class="fas fa-file-excel text-green-600 text-lg"></i>
+        </div>
+        <div>
+            <h3 class="text-lg font-medium text-gray-800">Upload Data</h3>
+            <p class="text-sm text-gray-500">Import multiple tools from an Excel file (.xlsx).</p>
+        </div>
+    </div>
+    
+    <div class="p-6">
+        <div class="mb-6 bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg">
+            <p class="text-sm text-blue-800 font-medium mb-1">Expected Format</p>
+            <p class="text-xs text-blue-700">Ensure your Excel sheet has the following exact column headers to parse correctly:</p>
+            <ul class="list-disc ml-5 mt-2 text-xs text-blue-700 font-mono">
+                <li>Name</li>
+                <li>Part Number</li>
+                <li>Serial Number</li>
+                <li>Last Calibrated</li>
+                <li>Next Due Date</li>
+            </ul>
+        </div>
+        
+        <form method="post" enctype="multipart/form-data" class="space-y-6">
+            {% csrf_token %}
+            
+            <div class="border-2 border-dashed border-gray-300 rounded-xl p-8 text-center hover:bg-gray-50 transition border-gray-300 hover:border-gray-400">
+                <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-3"></i>
+                <div class="text-sm text-gray-600 mb-4">
+                    {{ form.xls_file }}
+                </div>
+                <p class="text-xs text-gray-500 mt-2">Only .xlsx files are supported</p>
+            </div>
+            
+            {% if form.errors %}
+            <div class="text-sm text-red-600">
+                {{ form.errors }}
+            </div>
+            {% endif %}
+
+            <div class="pt-4 flex items-center justify-end space-x-3 border-t border-gray-100 mt-6">
+                <a href="{% url 'tool_list' %}" class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50">Cancel</a>
+                <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-green-600 border border-transparent rounded-lg hover:bg-green-700 shadow-sm flex items-center">
+                    <i class="fas fa-upload mr-2"></i> Upload & Import
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
